@@ -1,0 +1,20 @@
+name: Repository Health Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm core files exist
+        run: |
+          test -f README.md
+          test -f requirements.txt
+          test -f sql/01_create_raw_table.sql
+          test -f sql/02_transform_and_analyze.sql
+          test -f notebooks/01_extract_load_sql_server.ipynb
